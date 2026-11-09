@@ -8,6 +8,7 @@ Welcome to my router engineering repository. This space serves as a way of shari
 I will not only be taking the role as a systems engineer but also both a security engineer and a hacker. After completing a running design of the version I just created, I will run multiple vulnerability tests attempting to break the system in any way I can. This will be through the use of custom made tools and scripts. After that I will prepare the next version to defend these vulnerabilties.
 
 ### File Structure
+```text
 main/
 └── SecurityMain.md
 └── AttacksMain.md
@@ -22,6 +23,7 @@ main/
 │   ├── Attacks/           <-- Attacks that I made which hurt this version. Ranges from a full RCE to a slight outcome change
 │   │   └── Attacks.md
 └── v2/
+```
 ---
 
 ## Markdowns

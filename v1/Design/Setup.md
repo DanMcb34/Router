@@ -12,5 +12,5 @@ flowchart TD
     Main --> Main
 ```
 ---
->[!NOTE!]
+>[!]
 >Very work in progress, Right now all that is setup is the GOODSTATEIP and BADSTATEIP, this is used to keep track of which IP has passed or failed the RFC L3 header check. Without this I would have to stop the entire workflow to edit my batch, which would slow down performance.

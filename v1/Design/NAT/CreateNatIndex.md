@@ -1,16 +1,6 @@
 # Create NAT index
 ## Description
-This creates the index for the NAT hash table. The hashing algorithm went through multiple changes before finding a hashing algorithm which fast, unique, commutative and shuffled the different inputs properly. The main issue is that IPs tend to be very clustered. I wanted to maximise my entropy distribution and make my hashes have a avalanche effect if a single bit was changed.
-
-### Hashing Versions
-
-| Attempt | Formula | Sequence ($\text{len}=8$) | Outcome & Flaw |
-| :--- | :--- | :--- | :--- |
-| **1. Exponential Midpoint** | $\left(\frac{\text{len}}{2}\right)^n \text{ AND } \text{len}$ | `0, 0, 0...` | Higher powers of $4$ shift all bits out of range, collapsing every probe to `0`. |
-| **2. Midpoint XOR Linear** | $\left(\frac{\text{len}}{2}\right) \oplus n$ | `4, 5, 6, 7, 0, 1, 2` | Covers all slots, but is very linear. Will cluster a lot. |
-| **3. Midpoint XOR Power** | $\left(\frac{\text{len}}{2}\right) \oplus n^{n+1}$ | `4, 5, 4, 5...` | Non-linear jump, but immediately repeats duplicates when wrapped to table size. |
-| **4. Prime-Weighted XOR** | $\left(\frac{\text{len}}{2}\right) \oplus 7(n^{n+1})$ | `3, 0, 1, 2, 7, 4, 5, 6` | This jumps around perfectly and fills the list entirely. But is seriously heavy on CPU |
-| **5. Final (`v1`): Prime Circular Rotate** | $\mathrm{ROTL}(\text{CollisionN} \times P_{large}, n+1) \land \text{len}$ | Uniform non-linear scatter | **Implemented:** Circular bit rotation preserves all entropy bits and is light work for the CPU. |
+This creates the index for the NAT hash table. Very simple and lightweight for the CPU. 
 
 ---
 ```mermaid
@@ -22,3 +12,6 @@ flowchart TD
     Hash --> Return(["return index"])
 ```
 ---
+
+>[!NOTE]
+>I shift the source IP and the port by 4 and then XOR then with each the destination IP and the destination PORT (creating a XOR IP and a XOR Port) then I XOR the IP and the Port and finally shift the whole thing by the protocol. The protocol either 1 or 10. This is done by using the equation 10 - (9 * udp). If the packet is UDP then the variable "udp" will be 1 and so the equation will result in 10 - 9 = 1. If the packet is TCP then "udp" will be 0 and so the equation will be 10 - 0 = 10.

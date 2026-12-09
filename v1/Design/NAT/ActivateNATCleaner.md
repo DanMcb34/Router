@@ -3,9 +3,6 @@
 The NAT is now full. But most of the connections are actually dead. So I made this function to determine the actual true state of the connection and to clean up any dead ones
 
 ---
-#### 4.8 NAT Table Garbage Collector (`ActivateNATCleaner`)
-*Sweeps the NAT table to expire timed-out sessions into `dead` tombstones, then safely reclaims dead chains backward via `prevhash` only once the tail (`nexthash = -1`) is dead—preventing orphaned downstream links.*
-
 ```mermaid
 flowchart TD
     Start[["ActivateNATCleaner(NATTable)"]] --> Init["index = 0<br/>freenat = nat class that is completely empty<br/><i>// MAXNATCHAIN = 10 (global constant)</i>"]

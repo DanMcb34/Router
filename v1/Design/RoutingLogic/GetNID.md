@@ -24,7 +24,11 @@ flowchart TD
 ```
 ---
 >[!NOTE]
-> First we setup the target IP and the routing table to be searched on
+> First we setup the target IP and the routing table to be searched on.
+> Then we will iterate through the entire IP until we find the end of the routing table.
+> When at the end, we return NID
+> When we find a NID in the routing table, we will save that in NID
+> Should be noted that at the very top of the routing table will be the default route, so NID will always have a value.
 
 >[!Warning]
-**Red:** Move the LoadTree function to Setup and have the routing tree be a global constant
+>Move the LoadTree function to Setup and have the routing tree be a global constant

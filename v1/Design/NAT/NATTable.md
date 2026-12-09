@@ -1,6 +1,6 @@
 # Network Address Translation Table
 ## Description
-This is how I will store each NAT.
+This is how I will store each NAT. For my 5 tuple NAT tracking. This uses my own hashing algorithm which will take the source IP, source port, destination IP, destination port and protocol (order matters) and convert it into a hash which will directly reference a entry in this table and a valid port number. With way more IPs then ports we will absolutely run into collisions, so when that occurs we run the hashing algorithm again and place that hash in the next hash slot. then move to the new place and reference the previous hash in the prevhash slot. This creates an array of hashes inside the array table for quick lookups.
 
 ---
 | Field | Port `0` | Port `1` | Port `2` | Port `3` | Purpose |

@@ -38,6 +38,7 @@ Taking a step back to before I made nexthash and prevhash. I had a couple ideas 
 
 ### RFC 1812
 **Definition:** *Defines the mandatory architectural, forwarding, and packet-validation standards that an IPv4 router must follow before routing traffic (specifically Section 5.2.2: IP Header Validation).*
+
 **Applied:** [DropTest](./Design/DropTest.md) ensures all 5 ingress header checks are completed first.
 
 ### RFC 791

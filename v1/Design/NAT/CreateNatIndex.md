@@ -6,10 +6,10 @@ This creates the index for the NAT hash table. The hashing algorithm went throug
 
 | Attempt | Formula | Sequence ($\text{len}=8$) | Outcome & Flaw |
 | :--- | :--- | :--- | :--- |
-| **1. Exponential Midpoint** | $\left(\frac{\text{len}}{2}\right)^n \ \& \ \text{len}$ | `0, 0, 0...` | ❌ Higher powers of $4$ shift all bits out of range, collapsing every probe to `0`. |
-| **2. Midpoint XOR Linear** | $\left(\frac{\text{len}}{2}\right) \oplus n$ | `4, 5, 6, 7, 0, 1, 2` | ⚠️ Covers all slots, but remains strictly sequential (causes primary clustering). |
-| **3. Midpoint XOR Power** | $\left(\frac{\text{len}}{2}\right) \oplus n^{n+1}$ | `4, 5, 4, 5...` | ❌ Non-linear jump, but immediately repeats duplicates when wrapped to table size. |
-| **4. Prime-Weighted XOR** | $\left(\frac{\text{len}}{2}\right) \oplus 7(n^{n+1})$ | `3, 0, 1, 2, 7, 4, 5, 6` | ✅ Hits all 8 slots non-linearly, though power calculation adds CPU overhead—leading to the final **Doubly Linked Chain** design. |
+| **1. Exponential Midpoint** | $\left(\frac{\text{len}}{2}\right)^n \text{ AND } \text{len}$ | `0, 0, 0...` | Higher powers of $4$ shift all bits out of range, collapsing every probe to `0`. |
+| **2. Midpoint XOR Linear** | $\left(\frac{\text{len}}{2}\right) \oplus n$ | `4, 5, 6, 7, 0, 1, 2` | Covers all slots, but is very linear. Will cluster a lot. |
+| **3. Midpoint XOR Power** | $\left(\frac{\text{len}}{2}\right) \oplus n^{n+1}$ | `4, 5, 4, 5...` | Non-linear jump, but immediately repeats duplicates when wrapped to table size. |
+| **4. Prime-Weighted XOR** | $\left(\frac{\text{len}}{2}\right) \oplus 7(n^{n+1})$ | `3, 0, 1, 2, 7, 4, 5, 6` | This jumps around perfectly and fills the list entirely! |
 
 ---
 ```mermaid

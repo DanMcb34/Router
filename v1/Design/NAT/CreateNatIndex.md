@@ -1,6 +1,6 @@
 # Create NAT index
 ## Description
-This creates the index for the NAT hash table. Very simple and lightweight for the CPU. 
+This creates the index for the NAT hash table. Very simple and lightweight for the CPU. It does not check if the space is taken it just creates the index number for use later.
 
 ---
 ```mermaid

@@ -1,6 +1,6 @@
 # Drop Test
 ## Description
-This is the L3 ip header check (RFC 1812 (Requirements for IP Version 4 Routers, Section 5.2.2)). This assigns each packet with a GOODIPSTATE or BADIPSTATE, from now on the further filters and checks will check this state first before performing anything on it.
+This is the L3 IP header check that will occur right after the whole batch has been collected (RFC 1812 (Requirements for IP Version 4 Routers, Section 5.2.2)). This assigns each packet with a GOODIPSTATE or BADIPSTATE, from now on the further filters and checks will check this state first before performing anything on it. 
 
 ---
 ```mermaid

@@ -24,3 +24,5 @@ flowchart TD
     style Leaf1 fill:#30363d,stroke:#8b949e,color:#ffffff
 ```
 ---
+>[!NOTE]
+>All of this will be in binary but I used the 192/8 to help me visualise it

@@ -97,4 +97,4 @@ flowchart TD
 ```
 ---
 >[!NOTE]
->Lots 
+>Needs a lot of refining as there are a few edge cases I'd like to address. And the workflow won't fully work as there are some functions taking in the wrong data type.

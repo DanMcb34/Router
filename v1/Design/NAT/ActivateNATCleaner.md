@@ -39,3 +39,5 @@ flowchart TD
     IncIndex --> CheckEnd
 ```
 ---
+>[!NOTE]
+>This uses the prevhash and nexthash entries to walk up and down the table. This is very very important because if we iterate through the hash table and delete any dead states we might split the arrays apart. So I ensure I only delete the very last node of each array, continuing up the chain until a active session has been found. This keeps the chain intact and clears up the max amount of states.

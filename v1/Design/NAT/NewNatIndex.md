@@ -1,6 +1,6 @@
 # New Nat Index
 ## Description
-This will be used to create a new entry in the NAT table. By first creating a starting hash using [CreateNatIndex](./CreateNadIndex.md) and then checking its free OR finding the next free space using [NATHashAvoidance](./NatHashAvoidance.md)
+This will be used to create a new entry in the NAT table. By first creating a starting hash using [CreateNatIndex](./CreateNatIndex.md) and then checking its free OR finding the next free space using [NATHashAvoidance](./NATHashAvoidance.md)
 
 ---
 ```mermaid

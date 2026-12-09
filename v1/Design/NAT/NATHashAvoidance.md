@@ -1,6 +1,6 @@
 # NAT Hash Avoidance
 ## Description
-This runs a MAXIMUM of 10 times before causing an error. This will first check the hash index its been given by looking at the slot in the NAT table and check if its free. It will repeat until it finds a free slot. This uses the function [RotationalPrime](./RotationalPrime.md) to calculate the next hash.
+This runs a MAXIMUM of 10 times before causing an error. This will first check the hash index its been given by looking at the slot in the NAT table and check if its free. It will repeat until it finds a free slot. This uses the function [RotationalPrime](./RotationalPrime.md) to calculate the next hash and [NATPerfectMatch](./NATPerfectMatch.md) to ensure the NATs are equal.
 
 ---
 ```mermaid

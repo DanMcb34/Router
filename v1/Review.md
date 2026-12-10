@@ -48,3 +48,8 @@ Haven't properly setup the ICMP messages
 I haven't added a CLI to change and edit the router. So currently you have to just edit the file it reads
 
 **FIX:** Add a CLI
+
+### TCP SYN and TCP SYN ACK treated the same
+I used TCP SYN flag to detect for when a new connection has been setup, but failed to check if ACK is enabled too.
+
+**FIX:** Detect for SYN ack
